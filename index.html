@@ -385,7 +385,7 @@ if(!a||!validDate(a)||!validDate(b)){m.textContent="Elegí fechas dentro de 2027
 if(b<a){m.textContent="La fecha final no puede ser anterior a la inicial.";return}
 if(!db)return;
 var btn=$("add");btn.disabled=true;
-addPeriod({name:n,s:a,e:b}).then(function(){$("a").value="";$("b").value="";try{localStorage.setItem("vac_nm",n)}catch(x){}
+addPeriod({name:n,s:a,e:b}).then(function(){$("a").value="";$("b").value="";pickName("");
 var mo=+a.slice(5,7)-1;if(mo!=cur){cur=mo;render()}})
 .catch(function(){m.textContent="No se pudo guardar. Revisá tu conexión y probá de nuevo."})
 .finally(function(){btn.disabled=false})};
@@ -395,7 +395,8 @@ try{await ensureStats();for(var i=0;i<SEED.length;i++)await addPeriod(SEED[i])}c
 btn.disabled=false};
 
 render();
-try{pickName(localStorage.getItem("vac_nm")||"")}catch(x){}
+/* el nombre arranca siempre sin elegir */
+try{localStorage.removeItem("vac_nm")}catch(x){}
 checkAdmin();
 
 function clean(list){return list.map(function(x){return{id:String(x.id),name:String(x.name||""),s:String(x.s||""),e:String(x.e||"")}}).filter(function(r){return r.name&&validDate(r.s)&&validDate(r.e)&&r.e>=r.s})}
