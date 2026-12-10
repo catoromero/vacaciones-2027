@@ -238,12 +238,17 @@ for(d=1;d<=nd;d++){var c=out[d].length,k=kind(m,d);dl+='<div class="k dl '+k+'">
 ct+='<div class="k cnt '+k+'"'+(c?' style="box-shadow:inset 0 0 0 40px rgba(196,71,47,'+(0.15+0.7*c/mx).toFixed(2)+')"':'')+'>'+(c||"")+'</div>'}
 var h='<div class="g"><div class="r"><div class="nm"></div><div class="t" '+cols+'>'+dl+'</div></div><div class="r"><div class="nm s">Día</div><div class="t" '+cols+'>'+dn+'</div></div><div class="r"><div class="nm s">Fuera</div><div class="t" '+cols+'>'+ct+'</div></div><div class="sep"></div>';
 names.forEach(function(n){var bg="";for(d=1;d<=nd;d++)bg+='<div class="k '+kind(m,d)+'"></div>';
-/* una barra por cada tramo de días hábiles seguidos: fines de semana y feriados quedan sin marcar */
-var bars=by[n].filter(inM).map(function(r){var s=sd(r),e=ed(r),out2="",a=null,tip=esc(n+" · "+rng(r)+"\n"+cargado(r));
+/* un tramo de barra por cada grupo de días hábiles seguidos (fines de semana y feriados sin marcar);
+   el total de días hábiles del período completo va una sola vez, en el tramo más largo */
+var byId={};by[n].forEach(function(r){byId[r.id]=r});
+var bars=mergePeriods(by[n]).filter(inM).map(function(r){var s=sd(r),e=ed(r),segs=[],a=null,tot=wdYear(r.s,r.e);
+var fechas=r.ids.map(function(id){return cargado(byId[id]||{})}).filter(function(v,i,l){return l.indexOf(v)==i});
+var tip=esc(n+" · "+rng(r)+" · "+tot+(tot==1?" día":" días")+"\n"+fechas.join("\n"));
 for(var x=s;x<=e+1;x++){var ok=x<=e&&!kind(m,x);
 if(ok&&a===null)a=x;
-if(!ok&&a!==null){var k=x-a;out2+='<div class="bar" title="'+tip+'" style="left:'+((a-1)/nd*100)+'%;width:'+(k/nd*100)+'%">'+(k>1?k+" d":"")+'</div>';a=null}}
-return out2}).join("");
+if(!ok&&a!==null){segs.push([a,x-a]);a=null}}
+var big=0;segs.forEach(function(g,i){if(g[1]>segs[big][1])big=i});
+return segs.map(function(g,i){return'<div class="bar" title="'+tip+'" style="left:'+((g[0]-1)/nd*100)+'%;width:'+(g[1]/nd*100)+'%">'+(i==big?tot+" d":"")+'</div>'}).join("")}).join("");
 h+='<div class="r"><div class="nm">'+esc(n)+'</div><div class="t" '+cols+'>'+bg+bars+'</div></div>'});
 $("gantt").innerHTML=h+'</div>';
 /* calendario mensual */
