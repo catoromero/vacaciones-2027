@@ -229,7 +229,12 @@ for(d=1;d<=nd;d++){var c=out[d].length,k=kind(m,d);dl+='<div class="k dl '+k+'">
 ct+='<div class="k cnt '+k+'"'+(c?' style="box-shadow:inset 0 0 0 40px rgba(196,71,47,'+(0.15+0.7*c/mx).toFixed(2)+')"':'')+'>'+(c||"")+'</div>'}
 var h='<div class="g"><div class="r"><div class="nm"></div><div class="t" '+cols+'>'+dl+'</div></div><div class="r"><div class="nm s">Día</div><div class="t" '+cols+'>'+dn+'</div></div><div class="r"><div class="nm s">Fuera</div><div class="t" '+cols+'>'+ct+'</div></div><div class="sep"></div>';
 names.forEach(function(n){var bg="";for(d=1;d<=nd;d++)bg+='<div class="k '+kind(m,d)+'"></div>';
-var bars=by[n].filter(inM).map(function(r){var s=sd(r),e=ed(r),k=e-s+1,w=wd(m,s,e);return'<div class="bar" style="left:'+((s-1)/nd*100)+'%;width:'+(k/nd*100)+'%">'+(k>1&&w?w+" d":"")+'</div>'}).join("");
+/* una barra por cada tramo de días hábiles seguidos: fines de semana y feriados quedan sin marcar */
+var bars=by[n].filter(inM).map(function(r){var s=sd(r),e=ed(r),out2="",a=null;
+for(var x=s;x<=e+1;x++){var ok=x<=e&&!kind(m,x);
+if(ok&&a===null)a=x;
+if(!ok&&a!==null){var k=x-a;out2+='<div class="bar" style="left:'+((a-1)/nd*100)+'%;width:'+(k/nd*100)+'%">'+(k>1?k+" d":"")+'</div>';a=null}}
+return out2}).join("");
 h+='<div class="r"><div class="nm">'+esc(n)+'</div><div class="t" '+cols+'>'+bg+bars+'</div></div>'});
 $("gantt").innerHTML=h+'</div>';
 /* calendario mensual */
