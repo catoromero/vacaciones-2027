@@ -220,7 +220,8 @@ rows.forEach(function(r){(by[r.name]=by[r.name]||[]).push(r)});
 var names=Object.keys(by),out=[];for(d=0;d<=nd;d++)out[d]=[];
 function sd(r){return r.s<first?1:+r.s.slice(8)}function ed(r){return r.e>last?nd:+r.e.slice(8)}
 function inM(r){return r.s<=last&&r.e>=first}
-names.forEach(function(n){by[n].forEach(function(r){if(!inM(r))return;for(d=sd(r);d<=ed(r);d++)if(out[d].indexOf(n)<0)out[d].push(n)})});
+/* solo días hábiles: fines de semana, feriados y días no laborables no cuentan como "fuera" */
+names.forEach(function(n){by[n].forEach(function(r){if(!inM(r))return;for(d=sd(r);d<=ed(r);d++)if(!kind(m,d)&&out[d].indexOf(n)<0)out[d].push(n)})});
 var mx=Math.max(1,Math.max.apply(null,out.map(function(a){return a.length})));
 var cols='style="grid-template-columns:repeat('+nd+',1fr)"';
 var dl="",dn="",ct="";
