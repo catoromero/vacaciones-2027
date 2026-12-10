@@ -63,6 +63,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 .card b{display:block}.card .l{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 .card .tot{color:var(--ink);font-weight:600;margin-top:2px}
+.card .rest{color:var(--mute);font-size:14px;margin-top:2px}.card .rest.over{color:#b3261e;font-weight:600}
+.bar{cursor:help}
 .x{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
 .x:hover{color:var(--warn)}
 .empty{color:var(--mute);padding:14px 4px}
@@ -188,6 +190,13 @@ let SPACE = null; // clave del espacio del equipo, se calcula al ingresar
 let FB = null; // funciones de Firebase, se cargan solo si hay configuración
 
 var Y=2027,ROSTER=["Agos","Agus","Cato","Charli","Chino","Elie","Eve","Eze","Fabri","Gisse","Joaco","Lau","Marce","Mari","Pablo","Vicky"];
+/* días hábiles de vacaciones que le corresponden a cada persona en el año */
+var ALLOW={Pablo:21,Eze:21,Charli:21,Cato:21,Elie:21,Gisse:21,Marce:21,Chino:21,Eve:14,Joaco:14,Lau:14,Fabri:14,Vicky:14,Agus:13,Agos:13};
+function usedYear(n,by){return mergePeriods(by[n]||[]).reduce(function(t,r){return t+wdYear(r.s,r.e)},0)}
+function restLine(n,by){if(!(n in ALLOW))return"";var u=usedYear(n,by),q=ALLOW[n]-u;
+return'<div class="rest'+(q<0?' over':'')+'">'+(q>=0?'Le quedan '+q+' de '+ALLOW[n]+(q==1?' día':' días'):'Se pasó por '+(-q)+(q==-1?' día':' días')+' (le corresponden '+ALLOW[n]+')')+'</div>'}
+function cargado(r){if(!r.c)return"Fecha de carga no registrada";var dt=new Date(r.c);
+return"Cargado el "+dt.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"})}
 var CO=["Agos","Cato","Charli","Chino","Elie","Eve","Eze","Fabri","Gisse","Joaco","Lau","Marce","Pablo","Vicky","Agus","Mari"];
 var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 var MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -230,10 +239,10 @@ ct+='<div class="k cnt '+k+'"'+(c?' style="box-shadow:inset 0 0 0 40px rgba(196,
 var h='<div class="g"><div class="r"><div class="nm"></div><div class="t" '+cols+'>'+dl+'</div></div><div class="r"><div class="nm s">Día</div><div class="t" '+cols+'>'+dn+'</div></div><div class="r"><div class="nm s">Fuera</div><div class="t" '+cols+'>'+ct+'</div></div><div class="sep"></div>';
 names.forEach(function(n){var bg="";for(d=1;d<=nd;d++)bg+='<div class="k '+kind(m,d)+'"></div>';
 /* una barra por cada tramo de días hábiles seguidos: fines de semana y feriados quedan sin marcar */
-var bars=by[n].filter(inM).map(function(r){var s=sd(r),e=ed(r),out2="",a=null;
+var bars=by[n].filter(inM).map(function(r){var s=sd(r),e=ed(r),out2="",a=null,tip=esc(n+" · "+rng(r)+"\n"+cargado(r));
 for(var x=s;x<=e+1;x++){var ok=x<=e&&!kind(m,x);
 if(ok&&a===null)a=x;
-if(!ok&&a!==null){var k=x-a;out2+='<div class="bar" style="left:'+((a-1)/nd*100)+'%;width:'+(k/nd*100)+'%">'+(k>1?k+" d":"")+'</div>';a=null}}
+if(!ok&&a!==null){var k=x-a;out2+='<div class="bar" title="'+tip+'" style="left:'+((a-1)/nd*100)+'%;width:'+(k/nd*100)+'%">'+(k>1?k+" d":"")+'</div>';a=null}}
 return out2}).join("");
 h+='<div class="r"><div class="nm">'+esc(n)+'</div><div class="t" '+cols+'>'+bg+bars+'</div></div>'});
 $("gantt").innerHTML=h+'</div>';
@@ -258,7 +267,7 @@ var yr=view==="ag",per=yr?"2027":MN[m].toLowerCase();
 var list=names.map(function(n){return{n:n,p:mergePeriods(by[n]).filter(yr?function(){return true}:inM)}}).filter(function(o){return o.p.length}).sort(function(a,b){return a.p[0].s<b.p[0].s?-1:1});
 $("cards").innerHTML=list.map(function(o){var t=0;
 var ls=o.p.map(function(r){t+=yr?wdYear(r.s,r.e):wd(m,sd(r),ed(r));return'<div class="l"><span>'+rng(r)+'</span>'+(db?'<button class="x" type="button" data-del="'+esc(r.ids.join(","))+'" aria-label="Eliminar período de '+esc(o.n)+', '+rng(r)+'">×</button>':'')+'</div>'}).join("");
-return'<div class="card"><b>'+esc(o.n)+'</b>'+ls+'<div class="tot">Total'+(yr?'':' en '+per)+': '+t+(t==1?" día":" días")+'</div></div>'}).join("")||'<div class="empty">No hay vacaciones cargadas en '+per+'.</div>';
+return'<div class="card"><b>'+esc(o.n)+'</b>'+ls+'<div class="tot">Total'+(yr?'':' en '+per)+': '+t+(t==1?" día":" días")+'</div>'+restLine(o.n,by)+'</div>'}).join("")||'<div class="empty">No hay vacaciones cargadas en '+per+'.</div>';
 $("navm").hidden=yr;$("hl").hidden=yr;
 fillNames(names);
 $("mo").value=m;$("prev").disabled=m==0;$("next").disabled=m==11;
@@ -355,7 +364,7 @@ function statsRef(){return FB.doc(db,"espacios",SPACE,"meta","stats")}
 async function ensureStats(){if(LOCAL)return;try{var s=await FB.getDoc(statsRef());if(!s.exists())await FB.setDoc(statsRef(),{n:0,last:""})}catch(x){}}
 function addPeriod(p){if(LOCAL)return localStore.add(p);
 var ref=FB.doc(FB.collection(db,"espacios",SPACE,"periods")),b=FB.writeBatch(db);
-b.set(ref,{name:p.name,s:p.s,e:p.e});b.update(statsRef(),{n:FB.increment(1),last:ref.id});return b.commit()}
+b.set(ref,{name:p.name,s:p.s,e:p.e,c:FB.serverTimestamp()});b.update(statsRef(),{n:FB.increment(1),last:ref.id});return b.commit()}
 function delPeriod(id){if(LOCAL)return localStore.del(id);
 var b=FB.writeBatch(db);b.delete(FB.doc(db,"espacios",SPACE,"periods",id));b.update(statsRef(),{n:FB.increment(-1),last:id});return b.commit()}
 
@@ -365,7 +374,7 @@ read:function(){try{return JSON.parse(localStorage.getItem(this.key)||"[]")}catc
 write:function(a){localStorage.setItem(this.key,JSON.stringify(a));this.emit()},
 emit:function(){var a=this.read();this.subs.forEach(function(f){f(a)})},
 add:function(p){var a=this.read();if(a.length>=500)return Promise.reject(new Error("límite"));
-a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:p.name,s:p.s,e:p.e});
+a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:p.name,s:p.s,e:p.e,c:Date.now()});
 try{this.write(a);return Promise.resolve()}catch(x){return Promise.reject(x)}},
 del:function(id){try{this.write(this.read().filter(function(r){return r.id!==id}));return Promise.resolve()}catch(x){return Promise.reject(x)}},
 subscribe:function(f){
@@ -399,7 +408,7 @@ render();
 try{localStorage.removeItem("vac_nm")}catch(x){}
 checkAdmin();
 
-function clean(list){return list.map(function(x){return{id:String(x.id),name:String(x.name||""),s:String(x.s||""),e:String(x.e||"")}}).filter(function(r){return r.name&&validDate(r.s)&&validDate(r.e)&&r.e>=r.s})}
+function clean(list){return list.map(function(x){return{id:String(x.id),name:String(x.name||""),s:String(x.s||""),e:String(x.e||""),c:typeof x.c=="number"&&x.c>0?x.c:null}}).filter(function(r){return r.name&&validDate(r.s)&&validDate(r.e)&&r.e>=r.s})}
 (async function(){
 if(LOCAL){
 db="local";
@@ -425,7 +434,7 @@ var tm=setTimeout(function(){if(!loaded)$("st").textContent="Tarda en cargar… 
 var first=true;
 unsub=FB.onSnapshot(FB.collection(db,"espacios",key,"periods"),function(snap){clearTimeout(tm);
 if(first){first=false;try{localStorage.setItem("vac_space",key)}catch(x){}lock(false);$("gp").value="";ensureStats()}
-loaded=true;rows=clean(snap.docs.map(function(d){var x=d.data();return{id:d.id,name:x.name,s:x.s,e:x.e}}));
+loaded=true;rows=clean(snap.docs.map(function(d){var x=d.data({serverTimestamps:"estimate"});return{id:d.id,name:x.name,s:x.s,e:x.e,c:x.c&&x.c.toMillis?x.c.toMillis():null}}));
 $("f").hidden=false;$("st").textContent="Cargá tus fechas y se actualiza en vivo para todo el equipo.";render();if(fromLogin)$("gok").disabled=false},
 function(err){clearTimeout(tm);$("gok").disabled=false;
 if(err&&err.code=="permission-denied"){try{localStorage.removeItem("vac_space")}catch(x){}showGate(fromLogin?"Usuario o contraseña incorrectos.":"")}
