@@ -68,6 +68,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .empty{color:var(--mute);padding:14px 4px}
 .adm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-6px 0 14px}
 .adm button{cursor:pointer;padding:4px 10px}
+body.locked main>*:not(.top):not(.sub):not(#gate){display:none!important}
+body.locked #login{display:none!important}
+.gate{max-width:340px;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:8px 0 24px;background:var(--card)}
+.gate h2{margin:0 0 6px}
+.gate label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.gate input,.gate button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.gate button{width:100%;background:var(--v);color:var(--vt);border-color:var(--v);font-weight:600;cursor:pointer}
+.gate button:disabled{opacity:.6;cursor:wait}
+.gate .msg{margin:0 0 8px}
+.lnk2{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;padding:0 2px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .lnk{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--mute);cursor:pointer;margin-top:2px}
 .lnk:hover{color:var(--ink);border-color:var(--mute)}
@@ -100,7 +110,17 @@ dialog .pri{background:var(--v);color:var(--vt);border-color:var(--v);font-weigh
 </div>
 </form>
 </dialog>
-<p class="sub" id="st">Cargando datos del equipo…</p>
+<p class="sub"><span id="st">Cargando datos del equipo…</span> <button id="out" class="lnk2" type="button" hidden>Salir</button></p>
+<section id="gate" class="gate" hidden>
+<form id="gf" autocomplete="on">
+<h2>Ingresar</h2>
+<p class="note" style="margin:0 0 12px">Usá el usuario y la contraseña del equipo.</p>
+<label>Usuario<input id="gu" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Contraseña<input id="gp" type="password" autocomplete="current-password"></label>
+<p class="msg" id="gmsg" role="alert"></p>
+<button id="gok" type="submit">Ingresar</button>
+</form>
+</section>
 <form class="form" id="f" hidden onsubmit="return false">
 <label>Nombre<select id="nms"></select></label>
 <label id="nml" hidden>Otra persona<input id="nm" maxlength="30" autocomplete="off" placeholder="Escribí el nombre"></label>
@@ -164,6 +184,7 @@ const ADMIN_HASH = "72f77c0e11892e465bb89f44af8146da127ee9b2326037f2734c3c8b4407
    los datos se guardan solo en este navegador (localStorage). Sirve para probarla
    abriendo index.html con doble clic, sin internet ni cuentas. */
 const LOCAL = firebaseConfig.projectId === "REEMPLAZAR";
+let SPACE = null; // clave del espacio del equipo, se calcula al ingresar
 let FB = null; // funciones de Firebase, se cargan solo si hay configuración
 
 var Y=2027,ROSTER=["Agos","Agus","Cato","Charli","Chino","Elie","Eve","Eze","Fabri","Gisse","Joaco","Lau","Marce","Mari","Pablo","Vicky"];
@@ -324,13 +345,13 @@ $("logout").onclick=function(){try{localStorage.removeItem("vac_admin")}catch(x)
 /* ---------- Firestore ---------- */
 /* Cada alta o baja va en un lote junto con el contador meta/stats.
    Las reglas de Firestore usan ese contador para limitar la cantidad de períodos. */
-function statsRef(){return FB.doc(db,"meta","stats")}
+function statsRef(){return FB.doc(db,"espacios",SPACE,"meta","stats")}
 async function ensureStats(){if(LOCAL)return;try{var s=await FB.getDoc(statsRef());if(!s.exists())await FB.setDoc(statsRef(),{n:0,last:""})}catch(x){}}
 function addPeriod(p){if(LOCAL)return localStore.add(p);
-var ref=FB.doc(FB.collection(db,"periods")),b=FB.writeBatch(db);
+var ref=FB.doc(FB.collection(db,"espacios",SPACE,"periods")),b=FB.writeBatch(db);
 b.set(ref,{name:p.name,s:p.s,e:p.e});b.update(statsRef(),{n:FB.increment(1),last:ref.id});return b.commit()}
 function delPeriod(id){if(LOCAL)return localStore.del(id);
-var b=FB.writeBatch(db);b.delete(FB.doc(db,"periods",id));b.update(statsRef(),{n:FB.increment(-1),last:id});return b.commit()}
+var b=FB.writeBatch(db);b.delete(FB.doc(db,"espacios",SPACE,"periods",id));b.update(statsRef(),{n:FB.increment(-1),last:id});return b.commit()}
 
 /* Almacenamiento de prueba en el navegador (imita la colección "periods") */
 var localStore={key:"vac_local_periods",subs:[],
@@ -382,13 +403,34 @@ try{
 var app=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
 FB=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
 db=FB.getFirestore(app.initializeApp(firebaseConfig))}catch(x){$("st").textContent="No se pudo conectar con el servidor. Revisá tu conexión.";return}
+
+/* Ingreso del equipo con clave en la base:
+   los datos viven en espacios/<clave>/..., donde <clave> = SHA-256 de usuario y contraseña.
+   La página no conoce la clave hasta que alguien ingresa, y las reglas de Firestore
+   solo abren ese espacio exacto y no permiten listar los espacios. */
+var unsub=null;
+function lock(on){document.body.classList.toggle("locked",on);$("gate").hidden=!on;$("out").hidden=on}
+function showGate(msg){if(unsub){unsub();unsub=null}SPACE=null;loaded=false;rows=[];$("f").hidden=true;lock(true);
+$("st").textContent="Ingresá con el usuario del equipo para ver el calendario.";$("gmsg").textContent=msg||"";render();setTimeout(function(){$("gu").focus()},0)}
+function openSpace(key,fromLogin){
+if(unsub){unsub();unsub=null}SPACE=key;$("st").textContent="Cargando datos del equipo…";
 var tm=setTimeout(function(){if(!loaded)$("st").textContent="Tarda en cargar… revisá tu conexión."},10000);
-ensureStats();
-FB.onSnapshot(FB.collection(db,"periods"),function(snap){loaded=true;clearTimeout(tm);
-rows=clean(snap.docs.map(function(d){var x=d.data();return{id:d.id,name:x.name,s:x.s,e:x.e}}));
-$("f").hidden=false;
-$("st").textContent="Cargá tus fechas y se actualiza en vivo para todo el equipo.";
-render()},function(){clearTimeout(tm);$("st").textContent="No se pudieron cargar los datos."});
+var first=true;
+unsub=FB.onSnapshot(FB.collection(db,"espacios",key,"periods"),function(snap){clearTimeout(tm);
+if(first){first=false;try{localStorage.setItem("vac_space",key)}catch(x){}lock(false);$("gp").value="";ensureStats()}
+loaded=true;rows=clean(snap.docs.map(function(d){var x=d.data();return{id:d.id,name:x.name,s:x.s,e:x.e}}));
+$("f").hidden=false;$("st").textContent="Cargá tus fechas y se actualiza en vivo para todo el equipo.";render();if(fromLogin)$("gok").disabled=false},
+function(err){clearTimeout(tm);$("gok").disabled=false;
+if(err&&err.code=="permission-denied"){try{localStorage.removeItem("vac_space")}catch(x){}showGate(fromLogin?"Usuario o contraseña incorrectos.":"")}
+else{$("st").textContent="No se pudieron cargar los datos. Revisá tu conexión.";if(fromLogin)$("gmsg").textContent="No se pudo conectar. Probá de nuevo."}})}
+$("gf").onsubmit=async function(e){e.preventDefault();
+var u=$("gu").value.trim().toLowerCase(),p=$("gp").value;$("gmsg").textContent="";
+if(!u||!p){$("gmsg").textContent="Completá usuario y contraseña.";return}
+$("gok").disabled=true;openSpace(await sha256("vacaciones2027|"+u+"|"+p),true)};
+$("out").onclick=function(){try{localStorage.removeItem("vac_space")}catch(x){}showGate("")};
+
+var saved=null;try{saved=localStorage.getItem("vac_space")}catch(x){}
+if(saved&&/^[0-9a-f]{64}$/.test(saved))openSpace(saved,false);else showGate("");
 })();
 </script>
 </body>
