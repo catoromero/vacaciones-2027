@@ -6,14 +6,16 @@
 <meta name="description" content="Calendario compartido de vacaciones del equipo para 2027, con feriados de Argentina.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--ink:#1f2a26;--mute:#6b7771;--line:#e3e1da;--we:#f1ebe6;--hol:#d9cdea;--sp:#cfe0f3;--v:#8fcaa4;--vt:#10241a;--warn:#c4472f;--card:#fff;
+:root{color-scheme:light;--page:#f7fafa;/* C3 M2 Y2 K0 */--bg:#ffffff;--ink:#1b2526;--mute:#55615f;--line:#dbe2e2;--we:#ebefef;
+--txt:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+--tit:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;--hol:#d9cdea;--sp:#cfe0f3;--v:#8fcaa4;--vt:#10241a;--warn:#c4472f;--card:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 var(--txt);font-variant-numeric:tabular-nums}
 main{max-width:1180px;margin:0 auto;padding:28px 16px 48px}
-h1{font:600 28px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
-h2{font:600 20px Georgia,serif;margin:30px 0 10px}
+h1{font:600 28px/1.2 var(--tit);margin:0 0 4px}
+h2{font:600 20px var(--tit);margin:30px 0 10px}
 .sub{color:var(--mute);margin:0 0 18px}
 .form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px;background:var(--card)}
 .form label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
@@ -28,45 +30,26 @@ h2{font:600 20px Georgia,serif;margin:30px 0 10px}
 .tabs button[aria-selected="true"]{background:var(--v);color:var(--vt);border-color:var(--v);font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:10px}
-.g{min-width:900px}
-.r{display:grid;grid-template-columns:96px 1fr}
-.t{position:relative;display:grid}
-.k{min-height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;border-left:1px solid var(--line)}
-.k.dl{min-height:20px;color:var(--mute)}.k.dn{font-weight:600;font-size:13px}.k.cnt{font-weight:700}
-.nm{display:flex;align-items:center;font-size:14px;font-weight:600}.nm.s{font-size:12px;color:var(--mute);font-weight:400}
 .we{background:var(--we)}.hol{background:var(--hol)}.sp{background:var(--sp)}
-.bar{position:absolute;top:5px;bottom:5px;background:var(--v);border-radius:6px;color:var(--vt);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--bg)}
-.sep{border-top:1px solid var(--line);margin:2px 0}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:12px 2px 0;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
 .note{color:var(--mute);font-size:13px;margin:8px 2px 0}
 .hl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
 .hl span{border-radius:6px;padding:2px 9px;font-size:13px;color:var(--ink)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));min-width:780px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cal>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px}
-.cal .h{font-weight:600;text-align:center;color:var(--mute)}.cal .d{min-height:90px}
-.cal .n{font-weight:600;font-size:13px;display:block;margin-bottom:4px}
 .chip{display:inline-block;background:var(--v);color:var(--vt);border-radius:5px;padding:1px 7px;margin:0 3px 3px 0;font-size:12.5px;font-weight:600}
-.cal .chip{display:block}
-.bars{display:flex;align-items:flex-end;gap:4px;height:230px;min-width:760px;padding-top:20px;border-bottom:1px solid var(--line)}
-.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
-.col b{font-size:12px;margin-bottom:3px}
-.col i{display:block;width:100%;background:var(--v);border-radius:4px 4px 0 0}
-.col.max i{background:var(--warn)}
-.lbl{display:flex;gap:4px;min-width:760px;margin-top:4px}
-.lbl div{flex:1;text-align:center;font-size:12px;border-radius:4px;padding:2px 0}
-.lbl small{display:block;color:var(--mute)}
-.it{display:grid;grid-template-columns:140px 1fr;gap:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
-.agm{font:600 16px Georgia,serif;margin:18px 2px 8px}.agm:first-of-type{margin-top:4px}
+.it{display:grid;grid-template-columns:180px 1fr;gap:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.agm{font:600 16px var(--tit);margin:18px 2px 8px}.agm:first-of-type{margin-top:4px}
 .it span.m{color:var(--mute);font-size:13px;display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 .card b{display:block}.card .l{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 .card .tot{color:var(--ink);font-weight:600;margin-top:2px}
 .card .rest{color:var(--mute);font-size:14px;margin-top:2px}.card .rest.over{color:#b3261e;font-weight:600}
-.bar{cursor:help}
-.x{border:0;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
-.x:hover{color:var(--warn)}
+.x{border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:20px;line-height:1;cursor:pointer;padding:0;width:32px;height:32px;margin:-4px -8px -4px 0;flex:none}
+.x:hover{color:var(--warn);background:var(--we)}
+.msg.ok{color:#1f6b42}
+dialog .del{background:#b3261e;color:#fff;border-color:#b3261e;font-weight:600}
+dialog .txt{margin:0 0 16px;color:var(--mute)}
 .empty{color:var(--mute);padding:14px 4px}
 .adm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-6px 0 14px}
 .adm button{cursor:pointer;padding:4px 10px}
@@ -85,13 +68,88 @@ body.locked #login{display:none!important}
 .lnk:hover{color:var(--ink);border-color:var(--mute)}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:18px 20px;width:min(340px,calc(100vw - 32px));box-sizing:border-box}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h3{font:600 18px Georgia,serif;margin:0 0 12px}
+dialog h3{font:600 18px var(--tit);margin:0 0 12px}
 dialog label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);margin-bottom:10px}
 dialog input,dialog button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 dialog .msg{margin:0 0 8px}
 .dlgb{display:flex;justify-content:flex-end;gap:8px}.dlgb button{cursor:pointer}
 dialog .pri{background:var(--v);color:var(--vt);border-color:var(--v);font-weight:600}
 @media(max-width:560px){.it{grid-template-columns:1fr;gap:4px}}
+/* ---------- v3 ---------- */
+main{max-width:1240px}
+.sub{margin-bottom:14px}
+.adm{margin:0 0 14px}
+/* meses: cuánta gente hay afuera en cada uno */
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:22px}
+.year button{font:inherit;display:block;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px;min-height:54px;cursor:pointer;min-width:0}
+.year button:hover{border-color:var(--mute)}
+.year button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.year b,.year small{display:block;white-space:nowrap}.year b{font-size:14px;font-weight:600}.year small{font-size:12px;color:var(--mute);min-height:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.side{display:grid;gap:22px}
+.side h2{margin:0 0 10px;font-size:18px}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav{margin:0}.tabs{margin:0}
+.nav h2{margin:0;font-size:22px}
+.wrap,.it,.panel{background:var(--card)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px}
+h1,h2,h3,.agm{letter-spacing:-.012em}h1{font-size:30px;font-weight:650}.agm{font-size:17px}
+.tabs button{background:var(--bg)}
+/* ingreso centrado en la pantalla */
+body.locked main{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.locked .top{justify-content:center;text-align:center}body.locked .sub{text-align:center;margin:4px 0 20px}
+body.locked .gate{width:100%;max-width:360px;box-sizing:border-box;margin:0;padding:24px}
+.gate .note{display:none}.gate h2{margin:0 0 14px}.gate input,.gate button{box-sizing:border-box;min-height:42px}.gate button{margin-top:4px}
+.form{display:grid;grid-template-columns:1fr 1fr;border:0;padding:0;margin:0;gap:12px 10px}
+.form label{min-width:0}.form label:first-child,#nml,.form button,#pv{grid-column:1/-1}
+.form input,.form select,.form button{width:100%;min-width:0;box-sizing:border-box;min-height:40px}
+.msg{margin:8px 0 0;min-height:0}
+#fopen{display:none}
+#pv{font-size:13.5px;border-radius:8px;background:var(--page);padding:9px 11px}
+#pv p{margin:0}#pv p+p{margin-top:6px}#pv .al{color:#8a2b17;font-weight:600}
+#pv .chip{margin:3px 4px 0 0}
+/* calendario: una barra por tramo de días hábiles, con el nombre una sola vez */
+#cal{padding:0;overflow:hidden}
+.wh,.wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.6fr))}
+.wh div{padding:8px;font-size:13px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+.wk{min-height:98px}.wk+.wk{border-top:1px solid var(--line)}
+.day{padding:6px 8px;border-left:1px solid var(--line);min-width:0}.day:first-child{border-left:0}
+.day b{font-size:13px;font-weight:600}.day small{display:block;font-size:12px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.day.today b{display:inline-block;background:var(--ink);color:#fff;border-radius:9px;padding:0 7px}
+.ev{align-self:center;margin:0 5px;height:22px;border-radius:6px;padding:0 8px;font-size:12.5px;font-weight:600;line-height:22px;white-space:nowrap;overflow:hidden;cursor:help;min-width:0;z-index:1}
+.ev span{font-weight:400}
+.hl{display:none}
+.cards{grid-template-columns:1fr}
+.card{padding:12px 14px}
+.card .nm2{display:flex;align-items:center;gap:8px;font-weight:600}
+.card .nm2 i{width:12px;height:12px;border-radius:4px;flex:none}
+.card .l{color:var(--ink);margin-top:4px}.card .l small{display:block;font-size:12px;color:var(--mute)}
+.card .tot{font-weight:400;font-size:13.5px;margin-top:6px}
+.bal{height:6px;border-radius:3px;background:var(--we);margin:8px 0 4px;overflow:hidden}.bal i{display:block;height:100%;border-radius:3px}
+.card .rest{font-size:13.5px}
+.gr{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.gr .chip{margin:0}
+.pico{margin:4px 2px 16px}
+.falta{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}
+@media(max-width:900px){
+.grid{grid-template-columns:minmax(0,1fr)}.side{display:contents}
+.panel{order:0}.main{order:1}.det{order:2}
+.year{grid-template-columns:repeat(6,minmax(0,1fr))}
+#fopen{display:block;width:100%;min-height:46px;font:inherit;font-weight:600;background:var(--v);color:var(--vt);border:0;border-radius:10px;cursor:pointer}
+.panel{padding:0;border:0;background:none}.panel>h2{display:none}.panel:not(.open) #f{display:none}.panel.open #f{margin-top:14px}.panel.open #fopen{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}
+@media(max-width:700px){
+main{padding:20px 12px 40px}h1{font-size:24px}.top{flex-wrap:nowrap}
+.lnk{width:44px;height:44px;flex:none}.lnk2{padding:12px 8px;margin:-12px 0}
+.form input,.form select,.form button,.gate input,.gate button,dialog input{font-size:16px;min-height:44px;width:100%;min-width:0;box-sizing:border-box}
+.nav{width:100%}
+.tabs button,.adm button,dialog button{min-height:44px;min-width:44px}
+.year button{padding:7px 5px 7px 6px}.year small{font-size:11.5px}
+.wh div{padding:6px 2px;text-align:center;font-size:12px}.day{padding:4px 3px}.day small{display:none}
+.wk{min-height:74px}.ev{margin:0 2px;padding:0 4px;font-size:11.5px}.ev span{display:none}
+.hl{display:flex}.hl:empty{display:none}
+.x{width:44px;height:44px;margin:-8px -12px -8px 0}
+}
 </style>
 </head>
 <body>
@@ -112,6 +170,14 @@ dialog .pri{background:var(--v);color:var(--vt);border-color:var(--v);font-weigh
 </div>
 </form>
 </dialog>
+<dialog id="dd" aria-labelledby="ddt" aria-describedby="ddx">
+<h3 id="ddt"></h3>
+<p class="txt" id="ddx"></p>
+<div class="dlgb">
+<button id="ddno" type="button" autofocus>Cancelar</button>
+<button id="ddsi" type="button" class="del">Eliminar</button>
+</div>
+</dialog>
 <p class="sub"><span id="st">Cargando datos del equipo…</span> <button id="out" class="lnk2" type="button" hidden>Salir</button></p>
 <section id="gate" class="gate" hidden>
 <form id="gf" autocomplete="on">
@@ -123,45 +189,54 @@ dialog .pri{background:var(--v);color:var(--vt);border-color:var(--v);font-weigh
 <button id="gok" type="submit">Ingresar</button>
 </form>
 </section>
-<form class="form" id="f" hidden onsubmit="return false">
-<label>Nombre<select id="nms"></select></label>
-<label id="nml" hidden>Otra persona<input id="nm" maxlength="30" autocomplete="off" placeholder="Escribí el nombre"></label>
-<label>Desde<input id="a" type="date" min="2027-01-01" max="2027-12-31"></label>
-<label>Hasta<input id="b" type="date" min="2027-01-01" max="2027-12-31"></label>
-<button id="add" type="button">Agregar vacaciones</button>
-</form>
-<div class="msg" id="msg" role="status"></div>
 <div class="adm" id="adm" hidden>
 <span>Sesión de administración iniciada</span>
 <button id="seed" type="button" hidden>Cargar datos iniciales</button>
-<button id="logout" type="button">Cerrar sesión</button>
+<button id="logout" type="button">Cerrar sesión de admin</button>
 </div>
+<nav class="year" id="year" aria-label="Meses de 2027"></nav>
+<div class="grid">
+<div class="main">
+<div class="head">
 <div class="nav" id="navm">
-<button id="prev" type="button" aria-label="Mes anterior">←</button>
-<select id="mo" aria-label="Mes"></select>
-<button id="next" type="button" aria-label="Mes siguiente">→</button>
+<h2 id="mo" aria-live="polite"></h2>
 </div>
-<div class="tabs" role="tablist">
+<div class="tabs" id="tabs" role="tablist" hidden>
 <button role="tab" aria-selected="true" data-v="cal">Calendario mensual</button>
-<button role="tab" aria-selected="false" data-v="gantt">Cronograma</button>
-<button role="tab" aria-selected="false" data-v="bar" hidden>Personas fuera por día</button>
 <button role="tab" aria-selected="false" data-v="ag" hidden>Agenda</button>
 </div>
-<section id="cal" class="wrap"></section>
-<section id="gantt" class="wrap" hidden></section>
-<section id="bar" class="wrap" hidden></section>
+</div>
+<section id="cal" class="wrap" aria-label="Calendario mensual"></section>
 <section id="ag" hidden></section>
-<div class="legend">
-<span><i style="background:var(--v)"></i>Vacaciones</span>
+<div class="legend" id="lg">
 <span><i style="background:var(--we)"></i>Fin de semana</span>
 <span><i style="background:var(--hol)"></i>Feriado</span>
 <span><i style="background:var(--sp)"></i>Día no laborable</span>
 </div>
 <div class="hl" id="hl"></div>
 <p class="note">Fechas según la información publicada por la prensa. Los traslados del 20 de noviembre y los 3 días no laborables con fines turísticos de 2027 todavía no están definidos por decreto.</p>
-<h2>Detalle por persona</h2>
-<p class="note" style="margin:-4px 2px 10px">Los totales no cuentan fines de semana, feriados ni días no laborables.</p>
+</div>
+<aside class="side">
+<section class="panel" id="fw">
+<button id="fopen" type="button" aria-expanded="false" aria-controls="f">Agregar vacaciones</button>
+<h2>Cargar vacaciones</h2>
+<form class="form" id="f" hidden onsubmit="return false">
+<label>Nombre<select id="nms"></select></label>
+<label id="nml" hidden>Otra persona<input id="nm" maxlength="30" autocomplete="off" placeholder="Escribí el nombre"></label>
+<label>Desde<input id="a" type="date" min="2027-01-01" max="2027-12-31"></label>
+<label>Hasta<input id="b" type="date" min="2027-01-01" max="2027-12-31"></label>
+<div id="pv" aria-live="polite" hidden></div>
+<button id="add" type="button">Agregar vacaciones</button>
+</form>
+<div class="msg" id="msg" role="status"></div>
+</section>
+<section class="det">
+<h2 id="dth">Detalle por persona</h2>
 <div class="cards" id="cards"></div>
+<p class="note">Los totales no cuentan fines de semana, feriados ni días no laborables.</p>
+</section>
+</aside>
+</div>
 </main>
 <script type="module">
 /* ====== CONFIGURACIÓN ======
@@ -170,7 +245,7 @@ dialog .pri{background:var(--v);color:var(--vt);border-color:var(--v);font-weigh
       Estos valores no son secretos: la seguridad la dan las reglas de Firestore.
    2) ADMIN_HASH: SHA-256 de "usuario:contraseña" de administración (ver README).
       Se ingresa con el botón "Ingresar como admin" y queda recordado en ese navegador.
-      No es seguridad real: solo muestra las pestañas de administración. */
+      No es seguridad real: solo muestra la Agenda. */
 const firebaseConfig = {
   apiKey: "AIzaSyDAVZLk5ogx9mKQM7jwJkvqh8tXuXEV8p4",
   authDomain: "vacaciones-rec27.firebaseapp.com",
@@ -197,7 +272,6 @@ function restLine(n,by){if(!(n in ALLOW))return"";var u=usedYear(n,by),q=ALLOW[n
 return'<div class="rest'+(q<0?' over':'')+'">'+(q>=0?'Le quedan '+q+' de '+ALLOW[n]+(q==1?' día':' días'):'Se pasó por '+(-q)+(q==-1?' día':' días')+' (le corresponden '+ALLOW[n]+')')+'</div>'}
 function cargado(r){if(!r.c)return"Fecha de carga no registrada";var dt=new Date(r.c);
 return"Cargado el "+dt.toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit",year:"numeric"})}
-var CO=["Agos","Cato","Charli","Chino","Elie","Eve","Eze","Fabri","Gisse","Joaco","Lau","Marce","Pablo","Vicky","Agus","Mari"];
 var MN=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 var MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 var L=["D","L","M","X","J","V","S"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
@@ -215,69 +289,106 @@ function dim(m){return new Date(Y,m+1,0).getDate()}
 function kind(m,d){var x=DAYS[iso(m,d)];if(x)return x[0]=="hol"?"hol":"sp";var w=new Date(Y,m,d).getDay();return(w==0||w==6)?"we":""}
 function ttl(m,d){var x=DAYS[iso(m,d)];return x?' title="'+esc(x[1])+'"':''}
 function wd(m,s,e){var n=0;for(var d=s;d<=e;d++){if(!kind(m,d))n++}return n}
-function colorOf(n){var i=CO.indexOf(n),h;if(i<0){h=0;for(var k=0;k<n.length;k++)h=(h*31+n.charCodeAt(k))%360}else h=(i*137.508)%360;return"background:hsl("+Math.round(h)+",58%,74%);color:#1a1f1d"}
+/* Un color base por grupo y una transparencia distinta por persona, de más intenso a más suave.
+   Se calcula el tono ya mezclado con blanco, para que no se vean las líneas del calendario por detrás. */
+var PALETA=[
+{base:"#EA6A0A",p:{Agus:1,Chino:.86,Elie:.73,Eze:.61,Gisse:.49,Joaco:.38,Lau:.28}},
+{base:"#0A6C94",p:{Agos:1,Fabri:.81,Marce:.67,Mari:.55,Pablo:.42,Vicky:.3}},
+{base:"#3F4347",p:{Cato:1,Charli:.66,Eve:.42}}];
+var COLORS={},GRUPOS=PALETA.map(function(g){return Object.keys(g.p).map(function(n){
+COLORS[n]="#"+[1,3,5].map(function(i){return Math.round(255-(255-parseInt(g.base.slice(i,i+2),16))*g.p[n]).toString(16).padStart(2,"0")}).join("");return n})});
+/* orden de los nombres: por grupo y de más intenso a más suave; los agregados a mano van al final */
+var ESCALA=[].concat.apply([],GRUPOS);function porColor(a,b){var x=ESCALA.indexOf(a),y=ESCALA.indexOf(b);return(x<0?99:x)-(y<0?99:y)}
+function lum(h){return[1,3,5].reduce(function(t,p,i){var v=parseInt(h.slice(p,p+2),16)/255;v=v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);return t+v*[.2126,.7152,.0722][i]},0)}
+/* quien se cargue con "Otra persona" va en blanco con borde, para no repetir un color asignado */
+function colorOf(n){if(!Object.prototype.hasOwnProperty.call(COLORS,n))return"background:#fff;color:#1a1f1d;box-shadow:inset 0 0 0 1px #1a1f1d";
+var h=COLORS[n];return"background:"+h+";color:"+(lum(h)>.18?"#111614":"#ffffff")}
 function fmt(s){return(+s.slice(8))+" "+MS[+s.slice(5,7)-1]}
 function rng(r){return r.s==r.e?fmt(r.s):fmt(r.s)+" al "+fmt(r.e)}
 function validDate(s){if(!/^2027-\d\d-\d\d$/.test(s))return false;var d=new Date(Y,+s.slice(5,7)-1,+s.slice(8));return d.getMonth()==+s.slice(5,7)-1&&d.getDate()==+s.slice(8)}
 /* para probar desde la consola */
 window.__vac={kind:kind,wd:wd,dim:dim,colorOf:colorOf,rng:rng,validDate:validDate};
 
+/* tramos de días hábiles seguidos de un período dentro de un mes: [[desde,hasta],...] */
+function segsOf(r,m,byWeek){var nd=dim(m),out=[],a=null;
+for(var d=1;d<=nd+1;d++){var ok=d<=nd&&iso(m,d)>=r.s&&iso(m,d)<=r.e&&!kind(m,d),lun=byWeek&&d<=nd&&new Date(Y,m,d).getDay()==1;
+if(a!==null&&(!ok||lun)){out.push([a,d-1]);a=null}
+if(ok&&a===null)a=d}
+return out}
+function chip(n){return'<span class="chip" style="'+colorOf(n)+'">'+esc(n)+'</span>'}
+function dias(n){return n+(n==1?" día":" días")}
+function lista(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1]}
+
 function render(){
-var m=cur,nd=dim(m),first=iso(m,1),last=iso(m,nd),d,by={};
+var m=cur,nd=dim(m),first=iso(m,1),last=iso(m,nd),d,by={},byId={},merged={};
 ROSTER.forEach(function(n){by[n]=[]});
-rows.forEach(function(r){(by[r.name]=by[r.name]||[]).push(r)});
-var names=Object.keys(by),out=[];for(d=0;d<=nd;d++)out[d]=[];
-function sd(r){return r.s<first?1:+r.s.slice(8)}function ed(r){return r.e>last?nd:+r.e.slice(8)}
+rows.forEach(function(r){(by[r.name]=by[r.name]||[]).push(r);byId[r.id]=r});
+var names=Object.keys(by);
+names.forEach(function(n){merged[n]=mergePeriods(by[n])});
 function inM(r){return r.s<=last&&r.e>=first}
-/* solo días hábiles: fines de semana, feriados y días no laborables no cuentan como "fuera" */
-names.forEach(function(n){by[n].forEach(function(r){if(!inM(r))return;for(d=sd(r);d<=ed(r);d++)if(!kind(m,d)&&out[d].indexOf(n)<0)out[d].push(n)})});
-var mx=Math.max(1,Math.max.apply(null,out.map(function(a){return a.length})));
-var cols='style="grid-template-columns:repeat('+nd+',1fr)"';
-var dl="",dn="",ct="";
-for(d=1;d<=nd;d++){var c=out[d].length,k=kind(m,d);dl+='<div class="k dl '+k+'">'+L[new Date(Y,m,d).getDay()]+'</div>';dn+='<div class="k dn '+k+'"'+ttl(m,d)+'>'+d+'</div>';
-ct+='<div class="k cnt '+k+'"'+(c?' style="box-shadow:inset 0 0 0 40px rgba(196,71,47,'+(0.15+0.7*c/mx).toFixed(2)+')"':'')+'>'+(c||"")+'</div>'}
-var h='<div class="g"><div class="r"><div class="nm"></div><div class="t" '+cols+'>'+dl+'</div></div><div class="r"><div class="nm s">Día</div><div class="t" '+cols+'>'+dn+'</div></div><div class="r"><div class="nm s">Fuera</div><div class="t" '+cols+'>'+ct+'</div></div><div class="sep"></div>';
-names.forEach(function(n){var bg="";for(d=1;d<=nd;d++)bg+='<div class="k '+kind(m,d)+'"></div>';
-/* un tramo de barra por cada grupo de días hábiles seguidos (fines de semana y feriados sin marcar);
-   el total de días hábiles del período completo va una sola vez, en el tramo más largo */
-var byId={};by[n].forEach(function(r){byId[r.id]=r});
-var bars=mergePeriods(by[n]).filter(inM).map(function(r){var s=sd(r),e=ed(r),segs=[],a=null,tot=wdYear(r.s,r.e);
-var fechas=r.ids.map(function(id){return cargado(byId[id]||{})}).filter(function(v,i,l){return l.indexOf(v)==i});
-var tip=esc(n+" · "+rng(r)+" · "+tot+(tot==1?" día":" días")+"\n"+fechas.join("\n"));
-for(var x=s;x<=e+1;x++){var ok=x<=e&&!kind(m,x);
-if(ok&&a===null)a=x;
-if(!ok&&a!==null){segs.push([a,x-a]);a=null}}
-var big=0;segs.forEach(function(g,i){if(g[1]>segs[big][1])big=i});
-return segs.map(function(g,i){return'<div class="bar" title="'+tip+'" style="left:'+((g[0]-1)/nd*100)+'%;width:'+(g[1]/nd*100)+'%">'+(i==big?tot+" d":"")+'</div>'}).join("")}).join("");
-h+='<div class="r"><div class="nm">'+esc(n)+'</div><div class="t" '+cols+'>'+bg+bars+'</div></div>'});
-$("gantt").innerHTML=h+'</div>';
+function fechas(r){return r.ids.map(function(id){return byId[id]&&byId[id].c?cargado(byId[id]):""}).filter(function(v,i,l){return v&&l.indexOf(v)==i})}
+
+/* meses: cuánta gente hay afuera en cada uno */
+$("year").innerHTML=MN.map(function(mes,i){var p=names.filter(function(n){return merged[n].some(function(r){return segsOf(r,i).length})}).sort(porColor),k=p.length;
+var tx=mes+": "+(k?dias2(k)+" ("+lista(p)+")":"nadie de vacaciones");
+return'<button type="button" data-m="'+i+'" aria-pressed="'+(i==m&&view!=="ag")+'" aria-label="'+esc(tx)+'" title="'+esc(tx)+'"><b>'+mes.slice(0,3)+'</b><small>'+(k?k+" fuera":"")+'</small></button>'}).join("");
+
 /* calendario mensual */
-var ch="";DN.forEach(function(x){ch+='<div class="h">'+x+'</div>'});
-var off=(new Date(Y,m,1).getDay()+6)%7;for(d=0;d<off;d++)ch+='<div class="d"></div>';
-for(d=1;d<=nd;d++)ch+='<div class="d '+kind(m,d)+'"'+ttl(m,d)+'><span class="n">'+d+'</span>'+out[d].map(function(n){return'<span class="chip" style="'+colorOf(n)+'">'+esc(n)+'</span>'}).join("")+'</div>';
-var who=names.filter(function(n){return by[n].some(inM)}).map(function(n){return'<span class="chip" style="'+colorOf(n)+'">'+esc(n)+'</span>'}).join("");
-$("cal").innerHTML='<div class="cal">'+ch+'</div><div style="margin-top:10px">'+who+'</div>';
-/* personas fuera por día (admin) */
-var bh="",lh="";
-for(d=1;d<=nd;d++){var cc=out[d].length;bh+='<div class="col'+(cc&&cc==mx?' max':'')+'" title="'+esc(out[d].join(", "))+'"><b>'+(cc||"")+'</b><i style="height:'+(cc/mx*170)+'px"></i></div>';
-lh+='<div class="'+kind(m,d)+'">'+d+'<small>'+L[new Date(Y,m,d).getDay()]+'</small></div>'}
-$("bar").innerHTML='<div class="bars">'+bh+'</div><div class="lbl">'+lh+'</div><p style="color:var(--mute)">En rojo, los días con más gente fuera ('+mx+(mx==1?' persona':' personas')+').</p>';
-/* agenda (admin): todo el año */
-$("ag").innerHTML=agendaYear(names,by);
-/* feriados del mes */
-var hl="";for(d=1;d<=nd;d++){var x=DAYS[iso(m,d)];if(x)hl+='<span style="background:var(--'+(x[0]=="hol"?"hol":"sp")+')">'+d+' · '+esc(x[1])+'</span>'}
+var off=(new Date(Y,m,1).getDay()+6)%7,ev=[];
+names.forEach(function(n){merged[n].filter(inM).forEach(function(r){var sg=segsOf(r,m,true),big=0,tot=wdYear(r.s,r.e);
+sg.forEach(function(g,i){if(g[1]-g[0]>sg[big][1]-sg[big][0])big=i});
+var tip=esc([n+" · "+rng(r)+" · "+dias(tot)].concat(fechas(r).length?fechas(r):["Fecha de carga no registrada"]).join("\n"));
+sg.forEach(function(g,i){ev.push({n:n,a:g[0],b:g[1],w:Math.floor((g[0]+off-1)/7),tip:tip,q:i==big&&g[1]-g[0]>=1?dias(tot):""})})})});
+var hoy=new Date(),hy=hoy.getFullYear()==Y?iso(hoy.getMonth(),hoy.getDate()):"";
+var ch='<div class="wh">'+DN.map(function(x){return'<div>'+x+'</div>'}).join("")+'</div>';
+for(var w=0;w<Math.ceil((off+nd)/7);w++){var lanes=[],bars="";
+ev.filter(function(e){return e.w==w}).sort(function(x,y){return x.a-y.a||y.b-x.b}).forEach(function(e){var l=0;while(lanes[l]>=e.a)l++;lanes[l]=e.b;
+bars+='<div class="ev" title="'+e.tip+'" style="'+colorOf(e.n)+';grid-row:'+(l+2)+';grid-column:'+((e.a+off-1)%7+1)+'/span '+(e.b-e.a+1)+'">'+esc(e.n)+(e.q?' <span>· '+e.q+'</span>':'')+'</div>'});
+var L2=Math.max(1,lanes.length),cells="";
+for(var c=0;c<7;c++){d=w*7+c-off+1;var dn=d>=1&&d<=nd,x=dn&&DAYS[iso(m,d)];
+cells+='<div class="day '+(dn?kind(m,d):"")+(dn&&iso(m,d)==hy?" today":"")+'" style="grid-column:'+(c+1)+';grid-row:1/span '+(L2+2)+'"'+(dn?ttl(m,d):"")+'>'+(dn?'<b>'+d+'</b>'+(x?'<small>'+esc(x[1])+'</small>':''):'')+'</div>'}
+ch+='<div class="wk" style="grid-template-rows:28px repeat('+L2+',26px) minmax(8px,1fr)">'+cells+bars+'</div>'}
+$("cal").innerHTML=ch;
+
+/* agenda (admin): todo el año, y quién falta cargar */
+var falta=names.filter(function(n){return!by[n].length});
+$("ag").innerHTML=agendaYear(names,by)+(loaded&&falta.length?'<div class="falta"><h3 class="agm">Sin vacaciones cargadas ('+falta.length+')</h3>'+GRUPOS.map(function(g){var p=g.filter(function(n){return falta.indexOf(n)>=0});return p.length?'<div class="gr">'+p.map(chip).join("")+'</div>':""}).join("")+'</div>':'');
+
+var hl="";for(d=1;d<=nd;d++){var f=DAYS[iso(m,d)];if(f)hl+='<span style="background:var(--'+(f[0]=="hol"?"hol":"sp")+')">'+d+' · '+esc(f[1])+'</span>'}
 $("hl").innerHTML=hl;
+
 /* detalle por persona: del mes elegido, o de todo el año en la Agenda */
 var yr=view==="ag",per=yr?"2027":MN[m].toLowerCase();
-var list=names.map(function(n){return{n:n,p:mergePeriods(by[n]).filter(yr?function(){return true}:inM)}}).filter(function(o){return o.p.length}).sort(function(a,b){return a.p[0].s<b.p[0].s?-1:1});
-$("cards").innerHTML=list.map(function(o){var t=0;
-var ls=o.p.map(function(r){t+=yr?wdYear(r.s,r.e):wd(m,sd(r),ed(r));return'<div class="l"><span>'+rng(r)+'</span>'+(db?'<button class="x" type="button" data-del="'+esc(r.ids.join(","))+'" aria-label="Eliminar período de '+esc(o.n)+', '+rng(r)+'">×</button>':'')+'</div>'}).join("");
-return'<div class="card"><b>'+esc(o.n)+'</b>'+ls+'<div class="tot">Total'+(yr?'':' en '+per)+': '+t+(t==1?" día":" días")+'</div>'+restLine(o.n,by)+'</div>'}).join("")||'<div class="empty">No hay vacaciones cargadas en '+per+'.</div>';
-$("navm").hidden=yr;$("hl").hidden=yr;
+$("dth").textContent="Detalle de "+per;
+var list=names.map(function(n){return{n:n,p:merged[n].filter(yr?function(){return true}:inM)}}).filter(function(o){return o.p.length}).sort(function(a,b){return a.p[0].s<b.p[0].s?-1:1});
+$("cards").innerHTML=list.map(function(o){var t=0,u=usedYear(o.n,by),al=ALLOW[o.n];
+var ls=o.p.map(function(r){t+=yr?wdYear(r.s,r.e):wd(m,r.s<first?1:+r.s.slice(8),r.e>last?nd:+r.e.slice(8));
+return'<div class="l"><span>'+rng(r)+fechas(r).map(function(x){return'<small>'+x+'</small>'}).join("")+'</span>'+(db?'<button class="x" type="button" data-del="'+esc(r.ids.join(","))+'" data-n="'+esc(o.n)+'" data-r="'+rng(r)+'" aria-label="Eliminar período de '+esc(o.n)+', '+rng(r)+'">×</button>':'')+'</div>'}).join("");
+return'<div class="card"><div class="nm2"><i style="'+colorOf(o.n)+'"></i>'+esc(o.n)+'</div>'+ls+'<div class="tot">'+(yr?'Total del año: ':'En '+per+': ')+dias(t)+(yr?'':' de vacaciones')+'</div>'+
+(al?'<div class="bal" aria-hidden="true"><i style="'+colorOf(o.n)+';width:'+Math.min(100,u/al*100)+'%"></i></div>':'')+restLine(o.n,by)+'</div>'}).join("")||'<div class="empty">'+(loaded?'Nadie tiene vacaciones cargadas en '+per+'.':'')+'</div>';
+
+$("navm").hidden=yr;$("hl").hidden=yr;$("lg").hidden=yr;
 fillNames(names);
-$("mo").value=m;$("prev").disabled=m==0;$("next").disabled=m==11;
+$("mo").textContent=MN[m]+" "+Y;
 $("seed").hidden=!(admin&&loaded&&rows.length==0);
+preview();
 }
+function dias2(k){return k+(k==1?" persona":" personas")}
+
+/* antes de guardar: cuántos días hábiles son, cuántos quedarían y con quién coincide */
+function preview(){var a=$("a").value,b=$("b").value||a,n=currentName(),h="",pv=$("pv");
+if(a&&validDate(a)&&validDate(b)&&b>=a){var t=wdYear(a,b);
+if(!t)h='<p class="al">Esas fechas no tienen días hábiles.</p>';
+else{var mine=rows.filter(function(r){return r.name===n}),line="Son <b>"+dias(t)+(t==1?" hábil":" hábiles")+"</b>.";
+if(n in ALLOW){var u=mergePeriods(mine.concat([{id:"nuevo",s:a,e:b}])).reduce(function(s,r){return s+wdYear(r.s,r.e)},0),q=ALLOW[n]-u;
+line+=q>=0?" Quedarían "+q+" de "+ALLOW[n]+".":"";
+if(q<0)line+='</p><p class="al">Se pasa por '+dias(-q)+": le corresponden "+ALLOW[n]+"."}
+h="<p>"+line+"</p>";
+function pisa(r){var s=r.s>a?r.s:a,e=r.e<b?r.e:b;return s<=e&&wdYear(s,e)>0}
+if(n&&mine.some(pisa))h+='<p class="al">'+esc(n)+" ya tiene cargadas algunas de esas fechas.</p>";
+var otros=[];rows.forEach(function(r){if(r.name!==n&&pisa(r)&&otros.indexOf(r.name)<0)otros.push(r.name)});
+h+=otros.length?"<p>Coincide con "+dias2(otros.length)+":<br>"+otros.sort(porColor).map(chip).join("")+"</p>":"<p>No coincide con nadie.</p>"}}
+if(pv.innerHTML!==h)pv.innerHTML=h;pv.hidden=!h}
 
 /* Une los períodos de una persona que están pegados o separados solo por fines de semana/feriados.
    Cada bloque guarda los ids originales, para poder borrarlos juntos. */
@@ -300,13 +411,15 @@ var days=[],m,d;
 /* solo días hábiles: los fines de semana y feriados no cortan ni forman bloques */
 for(m=0;m<12;m++)for(d=1;d<=dim(m);d++)if(!kind(m,d))days.push({m:m,d:d,iso:iso(m,d),who:[]});
 names.forEach(function(n){by[n].forEach(function(r){days.forEach(function(x){if(x.iso>=r.s&&x.iso<=r.e&&x.who.indexOf(n)<0)x.who.push(n)})})});
-var h="",lastM=-1,i=0;
+var h="",lastM=-1,i=0,mx=Math.max.apply(null,days.map(function(x){return x.who.length})),pico=[];
 while(i<days.length){var key=days[i].who.join("|"),j=i;while(j+1<days.length&&days[j+1].who.join("|")==key)j++;
 if(days[i].who.length){var a=days[i],b=days[j],w=j-i+1;
 if(a.m!==lastM){h+='<h3 class="agm">'+MN[a.m]+'</h3>';lastM=a.m}
 var lbl=i==j?a.d+" "+MS[a.m]:(a.m==b.m?a.d+" al "+b.d+" "+MS[b.m]:a.d+" "+MS[a.m]+" al "+b.d+" "+MS[b.m]);
-h+='<div class="it"><div><b>'+lbl+'</b><span class="m">'+w+(w==1?" día hábil":" días hábiles")+'</span></div><div>'+a.who.map(function(n){return'<span class="chip" style="'+colorOf(n)+'">'+esc(n)+'</span>'}).join("")+'</div></div>'}
+if(mx>1&&a.who.length==mx)pico.push(lbl);
+h+='<div class="it"><div><b>'+lbl+'</b><span class="m">'+w+(w==1?" día hábil":" días hábiles")+' · '+dias2(a.who.length)+'</span></div><div>'+a.who.slice().sort(porColor).map(function(n){return'<span class="chip" style="'+colorOf(n)+'">'+esc(n)+'</span>'}).join("")+'</div></div>'}
 i=j+1}
+if(pico.length)h='<p class="pico"><b>Más gente fuera a la vez:</b> '+dias2(mx)+", "+lista(pico)+".</p>"+h;
 return h?h:'<div class="empty">No hay vacaciones cargadas en 2027.</div>'}
 
 /* ---------- lista de nombres del formulario ---------- */
@@ -320,13 +433,12 @@ function currentName(){var v=$("nms").value;return v===OTRO?$("nm").value.trim()
 $("nms").onchange=function(){$("nml").hidden=this.value!==OTRO;if(this.value===OTRO)$("nm").focus()};
 
 /* ---------- navegación y pestañas ---------- */
-$("mo").innerHTML=MN.map(function(n,i){return'<option value="'+i+'">'+n+' '+Y+'</option>'}).join("");
-$("mo").onchange=function(){cur=+this.value;render()};
-$("prev").onclick=function(){if(cur>0){cur--;render()}};
-$("next").onclick=function(){if(cur<11){cur++;render()}};
+$("year").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cur=+b.dataset.m;if(view==="ag")document.querySelector('[data-v="cal"]').click();else render();var n=document.querySelector('#year [data-m="'+cur+'"]');if(n)n.focus()});
+$("fopen").onclick=function(){var o=$("fw").classList.toggle("open");this.setAttribute("aria-expanded",o);this.textContent=o?"Cerrar":"Agregar vacaciones"};
+["nms","nm","a","b"].forEach(function(i){$(i).addEventListener("input",preview);$(i).addEventListener("change",preview)});
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){
 document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
-["gantt","cal","bar","ag"].forEach(function(id){$(id).hidden=(id!==b.dataset.v)});
+["cal","ag"].forEach(function(id){$(id).hidden=(id!==b.dataset.v)});
 view=b.dataset.v;render()}});
 
 /* ---------- administración (clave simple) ---------- */
@@ -346,9 +458,9 @@ var t1=(a[7]+(r(a[4],6)^r(a[4],11)^r(a[4],25))+((a[4]&a[5])^(~a[4]&a[6]))+K[j]+w
 a=[(t1+t2)|0].concat(a.slice(0,7));a[4]=(a[4]+t1)|0}
 for(j=0;j<8;j++)H[j]=(H[j]+a[j])|0}
 return H.map(function(x){return(x>>>0).toString(16).padStart(8,"0")}).join("")}
-function setAdmin(on){admin=on;$("adm").hidden=!on;$("login").hidden=on;
-document.querySelectorAll('[data-v="bar"],[data-v="ag"]').forEach(function(b){b.hidden=!on});
-if(!on){var g=document.querySelector('[data-v="cal"]');if($("bar").hidden==false||$("ag").hidden==false)g.click()}
+function setAdmin(on){admin=on;$("adm").hidden=!on;$("login").hidden=on;$("tabs").hidden=!on;
+document.querySelectorAll('[data-v="ag"]').forEach(function(b){b.hidden=!on});
+if(!on){var g=document.querySelector('[data-v="cal"]');if(!$("ag").hidden)g.click()}
 render()}
 function checkAdmin(){var saved=null;try{saved=localStorage.getItem("vac_admin")}catch(x){}setAdmin(saved===ADMIN_HASH)}
 $("login").onclick=function(){$("lmsg").textContent="";$("lp").value="";$("dlg").showModal();$("lu").focus()};
@@ -388,23 +500,31 @@ try{if(localStorage.getItem(this.key)===null)localStorage.setItem(this.key,JSON.
 this.subs.push(f);var me=this;window.addEventListener("storage",function(e){if(e.key===me.key)me.emit()});f(this.read())}};
 
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-del]");if(!t||!db)return;
-t.disabled=true;var ids=t.getAttribute("data-del").split(",");
-ids.reduce(function(p,id){return p.then(function(){return delPeriod(id)})},Promise.resolve()).catch(function(){t.disabled=false;$("msg").textContent="No se pudo eliminar. Probá de nuevo."})});
+toDel=t.getAttribute("data-del").split(",");delName=t.getAttribute("data-n");
+$("ddt").textContent="¿Eliminar las vacaciones de "+delName+"?";$("ddx").textContent="Período: "+t.getAttribute("data-r")+". No se puede deshacer.";$("dd").showModal()});
+/* borrar no tiene vuelta atrás: siempre se confirma */
+var toDel=[],delName="";
+function say(txt,ok){var m=$("msg");m.classList.toggle("ok",!!ok);m.textContent=txt}
+$("ddno").onclick=function(){$("dd").close()};
+$("ddsi").onclick=function(){var ids=toDel,n=delName;toDel=[];$("dd").close();
+ids.reduce(function(p,id){return p.then(function(){return delPeriod(id)})},Promise.resolve()).then(function(){if(ids.length)say("Se eliminaron las vacaciones de "+n+".",true)}).catch(function(){say("No se pudo eliminar. Probá de nuevo.")})};
+/* "Hasta" no puede ser anterior a "Desde" */
+$("a").onchange=function(){var b=$("b");b.min=this.value||"2027-01-01";if(b.value&&this.value&&b.value<this.value)b.value=this.value};
 
 $("add").onclick=function(){
-var n=currentName(),a=$("a").value,b=$("b").value||a,m=$("msg");m.textContent="";
+var n=currentName(),a=$("a").value,b=$("b").value||a,m=$("msg");say("");
 if(!n){m.textContent=$("nms").value===OTRO?"Escribí el nombre.":"Elegí tu nombre.";return}
 if(n.length>30){m.textContent="El nombre puede tener hasta 30 caracteres.";return}
 if(!a||!validDate(a)||!validDate(b)){m.textContent="Elegí fechas dentro de 2027.";return}
 if(b<a){m.textContent="La fecha final no puede ser anterior a la inicial.";return}
 if(!db)return;
 var btn=$("add");btn.disabled=true;
-addPeriod({name:n,s:a,e:b}).then(function(){$("a").value="";$("b").value="";pickName("");
+addPeriod({name:n,s:a,e:b}).then(function(){$("a").value="";$("b").value="";$("b").min="2027-01-01";pickName("");preview();say("Listo: vacaciones de "+n+", "+rng({s:a,e:b})+".",true);
 var mo=+a.slice(5,7)-1;if(mo!=cur){cur=mo;render()}})
-.catch(function(){m.textContent="No se pudo guardar. Revisá tu conexión y probá de nuevo."})
+.catch(function(){say("No se pudo guardar. Revisá tu conexión y probá de nuevo.")})
 .finally(function(){btn.disabled=false})};
 
-$("seed").onclick=async function(){var btn=this;btn.disabled=true;$("msg").textContent="";
+$("seed").onclick=async function(){var btn=this;btn.disabled=true;say("");
 try{await ensureStats();for(var i=0;i<SEED.length;i++)await addPeriod(SEED[i])}catch(x){$("msg").textContent="No se pudieron cargar todos los datos iniciales."}
 btn.disabled=false};
 
